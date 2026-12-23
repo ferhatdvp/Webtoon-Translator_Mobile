@@ -1,36 +1,66 @@
-# Webtoon Çevirmen — Android prototipi (EN → TR)
+# Webtoon Çevirmen · Android 0.2.0
 
-Telefonda çalışan mini tarayıcı. Listeye eklediğin webtoon sitelerinde görsellerdeki İngilizce yazıları
-Gemini (ücretsiz katman) ile Türkçeye çevirip yazının üstüne yerleştirir. Chrome eklentisiyle **aynı JS kodunu** kullanır
-(çeviri hattı, önbellek, kota koruması, kutu yerleştirme); Android'e özgü kısım yalnızca ince bir Kotlin kabuğudur.
+Webtoon ve manga görsellerindeki yazıları Türkçeye çeviren Android tarayıcısı.
+İngilizce, Korece veya Japonca kaynak dilini seç; bölümleri **AFK modunda önceden çevirt**, ardından kaydedilen çevirilerle okumaya devam et.
 
-> **Güncel durum:** APK, GitHub Actions üzerinden derleniyor. Reklam engelleme şu anda temel düzeyde çalışıyor; bazı reklamlar görüntülenebilir. Çeviri sistemi çalışıyor, ancak çeviri hızı şimdilik yavaş. Hız iyileştirmeleri ileriki güncellemelerde hedefleniyor.
+**0.2.0 kullanım durumu:** Reklam engelleme, denenen sayfalarda görünür reklamların büyük bölümünü engelliyor.
+Çeviri hızı hâlâ geliştirmeye açık; uygulamanın önerilen kullanımı AFK ile önden çeviri yapmak ve sonrasında önbellekten okumak.
 
-## APK'yı indirip telefona kur
+## APK'yı indir
 
-1. Android telefonundan [`webtoon-cevirmen-debug.apk` dosyasını indir](https://github.com/ferhatdvp/Webtoon-Translator_Mobile/raw/refs/heads/main/downloads/webtoon-cevirmen-debug.apk).
-2. İndirilenler klasöründe APK'ya dokun ve **Yükle**'yi seç. Telefon izin isterse, indirme yaptığın uygulama için **Bilinmeyen uygulamaları yükle** iznini açıp kuruluma dön.
-3. Uygulamayı aç ve aşağıdaki **İlk kullanım** adımlarını tamamla.
+**[0.2.0 APK'yı indir](https://github.com/ferhatdvp/Webtoon-Translator_Mobile/releases/download/v0.2.0/webtoon-cevirmen-0.2.0.apk)** · [Sürüm notları](https://github.com/ferhatdvp/Webtoon-Translator_Mobile/releases/tag/v0.2.0)
 
-Bilgisayarda kendin derlemek istersen Android Studio'da **Build → Build Bundle(s) / APK(s) → Build APK(s)** seç. APK, `app/build/outputs/apk/debug/app-debug.apk` konumunda oluşur.
+Android **8.0 ve üzeri** gerekir. APK'yı telefonda açıp **Yükle**'ye dokun.
+Telefon isterse indirmeyi yaptığın uygulama için **Bilinmeyen uygulamaları yükle** iznini ver.
 
 ## İlk kullanım
 
-1. Uygulamayı aç → ⋮ → **Ayarlar**: Gemini API anahtarını gir (<https://aistudio.google.com/apikey>), "ücretsiz katman" onayını işaretle, **Bağlantıyı test et**, **Kaydet**.
-2. Adres çubuğuna webtoon sitesini yaz, aç → ⋮ → **Bu siteyi çeviri listesine ekle** (sayfa yenilenir).
-3. Bölümü oku. Çevirilen görsellerin üstünde ⏳ rozeti çıkar, bitince Türkçe kutular yerleşir.
-   Bir yazıya **dokununca** İngilizce orijinali ~4,5 sn görünür. Sağ alttaki **TR** düğmesi çeviriyi gizler/gösterir.
+1. **⋮ → Ayarlar** bölümünde Gemini API anahtarını gir. Anahtarını [Google AI Studio](https://aistudio.google.com/apikey) üzerinden alabilirsin.
+2. Ücretsiz katman onayını işaretle, **Çeviri dili** alanından **İngilizce → Türkçe**, **Korece → Türkçe** veya **Japonca → Türkçe** seç. Bağlantıyı test edip kaydet.
+3. Adres çubuğundan okuyacağın siteyi aç. **⋮ → Bu siteyi çeviri listesine ekle** seçeneğine dokun ve bir bölüme gir.
+4. “Çevriliyor…” durumu ilerledikçe Türkçe metinler görsellerin üzerine yerleşir. **TR** düğmesiyle çeviriyi gizleyip gösterebilir, çevrilen yazıya dokunarak orijinalini birkaç saniyeliğine görebilirsin.
 
-## Pil / ısı / veri için alınan önlemler
+## AFK ile önce çevir, sonra oku
 
-| Önlem | Nasıl |
+1. Başlamak istediğin bölümü açıp **⋮ → AFK modunu başlat** seçeneğine dokun.
+2. Uygulama, ekrandaki görsellerin çevirisi tamamlandıkça aşağı kaydırır. Sonraki bölüm bağlantısını bulduğunda çeviriye oradan devam eder.
+3. Başka bir uygulamada işini yaparken ekrandaki **küçük pencere simgeli yuvarlak düğmeyle** uygulamayı küçültebilirsin. AFK'yi başlatmak uygulamayı hemen küçültmez; küçültme düğmesi AFK kapalıyken de kullanılabilir.
+4. Okumaya döndüğünde **AFK modunu durdur**. **AFK başlangıç bölümüne dön** seçeneğinden veya ana sayfadaki **Çevrilen sayfalar** listesinden okumaya başlayabilirsin.
+
+Çeviriler cihazın önbelleğine kaydedilir; aynı görsel tekrar açıldığında kayıt bulunduğu sürece yeniden çeviri isteği gönderilmez.
+**Bu, tam çevrimdışı indirme değildir:** sitenin ve görsellerin yüklenmesi için internet gerekebilir. Uygulama verilerini veya önbelleği temizlemek kayıtlı çevirileri siler.
+
+Küçük pencere açıkken AFK çevirisi devam edebilir. Uygulama tamamen arka plana alındığında çeviri duraklatılır.
+AFK, sonraki bölüm bağlantısı bulunamazsa veya otomatik ilerleme sınırına ulaşırsa durur; durum mesajını takip edebilirsin.
+
+## Okuma araçları
+
+- **Reklam engelleme:** Reklam isteklerini ve açılır pencereleri engeller. Son kullanım denemelerinde görünür reklam neredeyse kalmadı; sonuç siteye göre değişebilir.
+- **Ana sayfa:** Solda son ziyaret ettiğin sayfa, sağda seçili dilde önbelleğe alınmış çeviriler bulunur. **Nasıl kullanılır?** düğmesi uygulama içi anlatımı açar.
+- **Sürüklenebilir düğmeler:** TR ve küçültme düğmelerini istediğin yere taşıyabilirsin. Yavaş bırakınca durur, hızlı itince bırakış hızına göre kayarlar; son konumları hatırlanır.
+- **Servis yoğunluğunda devam:** Ana model geçici sunucu hatası verirse ayarlı yedek model denenir. İkisi de yoğunsa çeviri beklemeye alınır ve otomatik yeniden denenir.
+
+## Hız, kota ve telefon ayarları
+
+Çeviri istekleri ücretsiz kullanım sınırlarını gözetmek için sırayla ve aralıklı gönderilir.
+Bu yüzden uzun bölümler zaman alabilir. Önceden çevrilmiş görsellerde sonuç önbellekten gelir; AFK kullanımı bu beklemeyi okuma öncesine taşır.
+
+| Ayar | Davranış |
 |---|---|
-| Reklam engeli | Temel düzeyde çalışır. Bilinen reklam sağlayıcılarının bazı isteklerini engeller; reklamların tamamını engellemez ve kullanıcılar sayfalarda reklam görebilir. |
-| Arka planda çeviri yok | Uygulama arka plana gidince çeviri hattı durur. AFK küçük pencere açıkken çeviri devam edebilir. |
-| Yalnızca Wi-Fi (varsayılan açık) | Mobil veride hiçbir istek (indirme dahil) başlamaz; Wi-Fi gelince 15 sn içinde kendiliğinden devam. "Ölçülü" işaretli Wi-Fi / telefon hotspot'u da mobil veri sayılır |
-| Düşük pil | Pil < %15 ve şarjda değilse beklemeye alır (Ayarlar → 8 · Telefon'dan değişir) |
-| Pil/Veri tasarrufu modu | Açıksa "tüm sayfayı önden çevir" yerine "yalnızca ekrana yakın görseller" moduna düşer |
-| Düşük yük | İstekler seri ve aralıklı (aynı ücretsiz-kota zamanlayıcısı); görseller ≤1000 px JPEG'e küçültülür; sonuçlar IndexedDB'de önbelleklenir |
+| Modeller | Varsayılan `gemini-3.5-flash-lite`, yedek `gemini-3.1-flash-lite`. |
+| Yerel kota koruması | Ücretsiz kullanımda model başına günlük en fazla **400 istek**. Bu, uygulamanın koyduğu sınırdır; sağlayıcının gerçek kotası ve erişilebilirliği farklı olabilir. |
+| Yalnızca Wi-Fi | Varsayılan açık. Mobil veri veya ölçülü bağlantıda çeviri istekleri bekletilir. |
+| Düşük pil | Varsayılan olarak pil %15'in altındaysa ve telefon şarjda değilse çeviri bekletilir. Eşik ayarlardan değiştirilebilir. |
+| Pil/veri tasarrufu | Tüm sayfayı önden çevirmek yerine ekrana yakın görsellere öncelik verilir. |
 
-Ölçüm önerisi: aynı bölümü (önbelleği temizleyip) 15 dk oku; Ayarlar → Pil → Uygulama kullanımı ve ısıyı karşılaştır.
-Bir kez "tüm sayfa önden", bir kez "yalnızca yakın görseller" dene.
+## Kendin derlemek istersen
+
+JDK 21 ve Android SDK 36 ile proje kökünde:
+
+```sh
+./gradlew testDebugUnitTest assembleDebug
+```
+
+Windows'ta `gradlew.bat testDebugUnitTest assembleDebug` kullanabilirsin.
+APK çıktısı: `app/build/outputs/apk/debug/app-debug.apk`.
+GitHub Actions, derleme dalındaki güncellemelerde testleri çalıştırıp APK üretir.

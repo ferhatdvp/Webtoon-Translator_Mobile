@@ -43,3 +43,16 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Add built APK [skip ci]"
           git push origin "HEAD:${GITHUB_REF}"
+      - name: Publish 0.2.0 release
+        if: github.ref == 'refs/heads/local-project-2026-11-08'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          grep -q 'versionName = "0.2.0"' app/build.gradle.kts || exit 0
+          if gh release view v0.2.0 --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            exit 0
+          fi
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/webtoon-cevirmen-0.2.0.apk"
+          gh release create v0.2.0 "$RUNNER_TEMP/webtoon-cevirmen-0.2.0.apk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Webtoon Çevirmen 0.2.0" --notes-file docs/releases/0.2.0.md --latest
